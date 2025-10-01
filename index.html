@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>World-Class Fake Account Detector</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>🌐 Fake Account Detector <span class="pro-badge">AI Pro</span></h1>
+    <div class="dashboard">
+      <div class="card input-card">
+        <h2>Check an Account</h2>
+        <form id="account-form">
+          <label>Username <input type="text" id="username" required /></label>
+          <label>Profile Picture?
+            <select id="profile-pic"><option value="yes">Yes</option><option value="no">No</option></select>
+          </label>
+          <label>Followers <input type="number" id="followers" min="0" required /></label>
+          <label>Following <input type="number" id="following" min="0" required /></label>
+          <label>Posts <input type="number" id="posts" min="0" required /></label>
+          <label>Account Age (days) <input type="number" id="age" min="0" required /></label>
+          <button type="submit">Analyze</button>
+        </form>
+        <div class="or-sep">OR</div>
+        <label class="csv-upload">
+          <input type="file" id="csv-input" accept=".csv" hidden>
+          <span>📂 Upload CSV for Batch Analysis</span>
+        </label>
+      </div>
+      <div class="card result-card" id="result-card" style="display:none;">
+        <h2>Result</h2>
+        <div id="result-summary"></div>
+        <canvas id="riskChart" width="320" height="200"></canvas>
+        <div id="explanation"></div>
+      </div>
+      <div class="card batch-card" id="batch-card" style="display:none;">
+        <h2>Batch Results</h2>
+        <div id="batch-table-wrapper"></div>
+      </div>
+    </div>
+    <footer>
+      <small>Powered by AI logic, Chart.js | <a href="https://github.com/sandeep15200627-rgb">Your Portfolio</a></small>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
